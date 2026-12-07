@@ -8,7 +8,7 @@ Research design and dataset approval precede experiments.
 
 ```text
 src/          Project code (reserved)
-notebooks/    Colab notebooks (reserved)
+notebooks/    Local/Colab experiment notebooks, including the generator test
 configs/      Experiment configuration (reserved)
 results/      Aggregated plots only; no face images
 docs/         Licenses and repository setup status
@@ -36,10 +36,13 @@ attachments, and files above approximately 1 MB. nbstripout also strips notebook
 outputs at staging time. CI checks tracked files even if local hooks are bypassed.
 Only top-level results/*.png is allowed, and reviewers must verify aggregation.
 
-Colab setup is deferred: notebooks/00_setup.ipynb and runtime requirements.txt
-will be added once a fresh Colab runtime is available for version capture. The
-planned experiment flow is 00_setup -> generation -> alignment/embeddings ->
-calibrated privacy evaluation; those notebooks do not exist yet.
+The first generator test is [notebooks/01_generate_faces.ipynb](notebooks/01_generate_faces.ipynb).
+It runs locally on Apple MPS when available (CPU fallback); Colab is not needed
+for one image. It uses the ignored `external/` folder for the source checkout,
+checkpoint and generated image. Larger batches can move to a Colab GPU later.
+The separate `notebooks/00_setup.ipynb` and Colab-pinned `requirements.txt` are
+still missing, so M0 is not complete. The planned flow is 00_setup -> generation
+-> alignment/embeddings -> calibrated privacy evaluation.
 
 ## Data Access
 
@@ -49,8 +52,11 @@ nearest-neighbour pairs only in private_qualitative/; they must never enter the
 repository and need approval for slides. External repositories stay outside src/.
 
 Review [third-party terms](docs/LICENSES.md) before using any resource. FFHQ's
-restriction on facial-recognition development needs clarification for this study.
-The [MIT license](LICENSE) covers only our original code.
+restriction on facial-recognition development needs written clarification before
+identity-matching use. Follow the [data preparation runbook](docs/data_preparation.md)
+and record model hashes in [docs/checkpoints.md](docs/checkpoints.md). The
+[preregistration template](docs/preregistration.md) must be completed before
+final evaluation. The [MIT license](LICENSE) covers only our original code.
 
 See [contribution rules](CONTRIBUTING.md) and
 [remote setup checklist](docs/repository_setup.md). Repository privacy, teammate
