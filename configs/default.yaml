@@ -1,0 +1,12 @@
+data_root: external
+
+embedding:
+  model: elasticface_arc
+  checkpoint: external/checkpoints/elasticface_arc/295672backbone.pth
+  backbone_file: external/ElasticFace/backbones/iresnet.py
+  input_size: 112
+  color: rgb
+  flip_tta: false
+  batch_size: 128
+  precision: fp32
+  device: cpu

@@ -39,25 +39,17 @@ TODO: Forschungsfrage, Population/Datensaetze und Untersuchungsumfang.
 
 ## Vorab bekannte Limitation: ElasticFace/MS1MV2
 
-ElasticFace wurde laut Projektbeschreibung mit MS1MV2 trainiert, das aus
-MS-Celeb-1M stammt und ueberwiegend Prominente enthaelt. CelebA-Identitaeten
-koennten dem Erkennungsmodell daher bereits bekannt sein, waehrend dies fuer
-FFHQ-Personen weniger wahrscheinlich ist. Das kann Embeddings und
-Impostor-Verteilungen zwischen CelebA und FFHQ unterschiedlich beeinflussen
-und ist ein Stoerfaktor fuer deren Vergleich. Dies ist vor der Auswertung zu
-beruecksichtigen und im Ergebnisbericht zu diskutieren.
+ElasticFace-Arc (iResNet-100) wurde mit MS1MV2 trainiert. Der Datensatz enthaelt
+Prominente; CelebA-Identitaeten koennten dem Modell bereits bekannt sein. Das
+ist ein Stoerfaktor beim Vergleich mit FFHQ und im Ergebnisbericht zu diskutieren.
 
-Geplante Diagnose: Impostor-Score-Verteilungen innerhalb der freigegebenen
-CelebA- und FFHQ-Sets getrennt vergleichen, mit identischer Galeriegroesse,
-Alignment-Pipeline und Auswertungsregel. Ein solcher Vergleich beweist weder,
-dass eine Identitaet im Training vorkam, noch beseitigt er den Stoerfaktor.
+Diagnose: Impostor-Verteilungen innerhalb der freigegebenen CelebA- und
+FFHQ-Sets bei gleicher Galeriegroesse und Pipeline vergleichen. Das beweist
+keine Trainingszugehoerigkeit und beseitigt den Stoerfaktor nicht.
 
-**Freigabe fuer FFHQ-Identity-Matching:** Die offizielle FFHQ-Seite untersagt
-die Nutzung zur Entwicklung oder Verbesserung von Gesichtserkennungstechnologie.
-Vor Nutzung dieses Datensatzes in einer Embedding-/Identity-Matching-Auswertung
-ist eine schriftliche Klaerung und Freigabe erforderlich. Ohne diese Freigabe
-keine FFHQ-Daten herunterladen oder auswerten; siehe [Daten-Runbook](data_preparation.md)
-und [Lizenzuebersicht](LICENSES.md).
+**FFHQ:** Vor Download oder Identity-Matching schriftliche Freigabe klaeren;
+die FFHQ-Bedingungen verbieten die Entwicklung oder Verbesserung von
+Gesichtserkennungstechnologie. Siehe [Lizenzen](LICENSES.md).
 
 ## Verantwortliche und Datum
 
